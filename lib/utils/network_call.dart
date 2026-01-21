@@ -13,6 +13,8 @@ Future<Map<String,dynamic>> onCallServer({
   try{
     http.Response response;
     Map<String, String> headers = {
+      //This line means we are saying to server we are sending json data
+      //more detail about json in info.txt
       "Content-Type": "application/json",
     };
     if (isPost) {
@@ -27,6 +29,7 @@ Future<Map<String,dynamic>> onCallServer({
         headers: {
           'Content-Type': 'application/json',
         },
+      //jsonEncode means converting the dart object to json text
         body: jsonEncode(
          parameters
         ),
@@ -37,7 +40,6 @@ Future<Map<String,dynamic>> onCallServer({
         headers: headers,
       );
     }
-
     if (response.statusCode == 200) {
       print("hi");
       return jsonDecode(response.body);

@@ -1,11 +1,15 @@
 import 'dart:convert'; //this is used to convert json to dartObj and dartObj to json
 import 'dart:io'; //from this we get device needed data like platform
 import 'package:device_uuid/device_uuid.dart'; //this device_uuid generates unique token for every device
+import 'package:flutter/cupertino.dart';
 import 'package:get/get.dart'; //it is for GetXXontroller
 import 'package:flutter/foundation.dart';// this is for TargetPltform
 import 'package:connectivity_plus/connectivity_plus.dart';
 import '../utils/constants.dart';
 import '../utils/network_call.dart';
+import '../utils/SessionManager.dart';
+import '../views/main_view.dart';
+import '../views/onboarding_view.dart';
 class Authentication extends GetxController{
 final DeviceUuid deviceid=DeviceUuid(); //uniwue id for each device
 String ip_Address='';
@@ -85,9 +89,28 @@ void onLogin(String userId,String pass,context)async{
     isPost: true,
   );
   print("hi");
-  print(response);
-
+  print(response['response']);
+  print(response['status']);
+  //here we are passing the context so that we can do actions like navigating to other screen or show dialog
+  StoreData(response['status'],response["response"],context);
 }
+    void StoreData(int status,Map<String,dynamic> response,BuildContext context) async{
+      if(status==1){
+
+        await SessionManager.setString(Constants.pref_userName, response["userData"]["username"]);
+        await SessionManager.setString(Constants.pref_className, response["userData"]["ClassName"]);
+        await SessionManager.setString(Constants.pref_rollNum, response["userData"]["RollNumber"]);
+        await SessionManager.setString(Constants.pref_schoolName, response["userData"]["SchoolName"]);
+       // if( await SessionManager.getInt(Constants.pref_loginStatus)==1){
+       //   Get.offAllNamed(MainView.routeName);
+       // }
+       // else{
+         await SessionManager.setInt(Constants.pref_loginStatus, status);
+         Get.toNamed(OnboardingView.routeName);
+       // }
+      }
+
+    }
 
 }
 

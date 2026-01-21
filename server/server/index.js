@@ -33,9 +33,6 @@ app.use(express.json());
             ,password,
             device_id,
             api_key,
-            schoolName,
-            Class,
-            rollNo
         }=req.body;
 
     if(userName=="GayathriChowdaryVadlamudi" && password=="514233241"){
@@ -46,7 +43,9 @@ app.use(express.json());
             username:userName,
             Password:password,
             userID:device_id ,
-
+            ClassName:Class,
+            RollNumber:rollNo,
+            SchoolName:schoolName
             },
             AccessToken:"12345", //used to acess api's,Sent with every request,  Checked by backend
             IdentityToken:"i_12345",
@@ -72,6 +71,36 @@ app.use(express.json());
 
     }
 
+    });
+    app.post("/getAllSiblingData",api_check,async(req,res)=>{
+    try{ const siblings=[
+                {
+                            fullName: "MEDA NAGA VIKASINI",
+                            className: "VI",
+                            section: "A",
+                            rollNo: "18JHPS020036",
+                },
+                {
+                            fullName: "MEDA NAGA KAUSHIK",
+                            className: "VII",
+                            section: "A",
+                            rollNo: "17JHPS020010",
+                }
+                ];
+                return res.json(
+                {
+                    status:1,
+                    data:{
+                        getSiblings:siblings
+                    }
+                } );}
+    catch(e){
+    console.log(e);
+    return res.json({
+    status:0,
+    message:"Server error"
+    });
+    }
     });
     app.listen(port,"0.0.0.0",()=>{
     console.log(`Server is running at ${port}`)})

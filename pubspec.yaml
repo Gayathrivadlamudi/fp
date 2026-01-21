@@ -37,6 +37,9 @@ dependencies:
   get: ^4.7.2
   http:  ^1.2.0
   connectivity_plus: ^6.0.5
+  shared_preferences: ^2.5.3
+  dotted_border: ^2.1.0
+  image_picker: ^1.0.7
 
 dev_dependencies:
   flutter_test:
@@ -44,6 +47,7 @@ dev_dependencies:
   google_fonts: ^6.1.0
   device_info_plus: ^12.2.0
   device_uuid: ^0.0.4
+  skeletonizer: ^2.1.0+1
 
   # The "flutter_lints" package below contains a set of recommended lints to
   # encourage good coding practices. The lint set provided by the package is
@@ -64,15 +68,14 @@ flutter:
   uses-material-design: true
 
   assets:
-    - assets/logof1.png
-    - assets/logo.png
-    - assets/logo1.png
-    - assets/profile.png
-    - assets/key.png
-    - assets/google.png
-    - assets/apple.png
-    - assets/microsoft.png
-
+    - assets/images/
+  fonts:
+    - family: SuperNaive
+      fonts:
+        - asset: assets/fonts/SuperNaive.ttf
+    - family: Bric
+      fonts:
+        - asset: assets/fonts/Bric.ttf
 
   # To add assets to your application, add an assets section, like this:
   # assets:

@@ -42,7 +42,7 @@ List.generate(itemcount,(index)=>{
 List.generate(itemcount,(_)=>{
 "hi"
 }
-we keep _ when we dont need or dont care about _
+we keep _ when we dont need or dont care about index _
 
 key helps flutter identfies the widget
 
@@ -82,3 +82,128 @@ IN graphql we can call differenct endpoints t a time and get the data
     ]
   )
 ]
+
+
+
+SessionManager
+
+actually sessionData is a temporary data or long term information about the user that the app remembers after login
+
+that is like
+if a student logged in once then the student should not login every time
+so we use this sessionManager which will simply the work
+
+//          Json
+json means javascript object notation
+it is text format used to send and recieve data between website ,server ,mobile apps
+the main use by json we can send the data in structred and clear way
+
+res.json() is used in backend
+this converts javascript object to json and sends to client
+res.json({
+status:"success",
+message:"Login successful"
+})
+}
+
+jsonEncode(body)
+Http can only send Text so we need to convert dart object to json and server can only understand pure text it cannot understnd
+dart object so
+in express it converts the raw text to java script object where we can access the properties
+
+in dart
+jsonEncode(map);
+jsonDecode(text);
+
+
+intilizedAllData()
+first when we download the flutter engine is provided by the sdk
+when we build apk or aab then flutter packs the engine also
+
+we need flutter engine to connect with andriod os
+
+Why does Flutter need Android native at all?
+Because Dart alone cannot:
+Open camera 📷
+Read contacts 👤
+Access storage 📁
+Show notifications 🔔
+Get device ID 📱
+Use GPS 📍
+Control status bar
+Handle lifecycle (pause/resume)
+
+
+when the apk installed andriod os extracts all the files and copies to internal storage and os registers som space for app
+
+next andriod laucher reads the andriodmanifest.xml file which contains about icons which screen to open first
+so the icons appears
+
+2and when the user taps the app then android creates linux process
+and it loads the flutter engine into ram
+this flutter engine runs when the we run the code run(MYAPP)
+so flutter engine is running in ram it loads the dart code and renders ui
+
+
+so why we need WidgetsFlutterBinding.ensureIntilized()
+it makes sure that flutter is fully ready before we use plugins or platform features
+we use it when we do work before runApp() like intlizing the firebase
+
+why ?
+because plugins need a connection to andriod and this line creates that bridge before the ui starts
+
+the connection why?
+Dart cannot directly talk to Android or iOS.
+Flutter uses the Flutter engine to communicate with the platform.
+WidgetsFlutterBinding.ensureInitialized() sets up this connection early,
+ so we can use plugins like Firebase before calling runApp().
+
+
+
+ **importatn**
+ if a page uses api to get the data then we must use skeletonizer
+ which shows shimmer effect until it loads the data
+
+ so how it works
+ it walks through our widgets like texts,containers ,images by that it produces grey shade
+
+why do we use pubspec because
+“My app uses http, getx, and shared_preferences. Please download them and connect them to my project.”
+we can download the packages by using flutter pub get
+
+obx(()=>)
+it automatically rebuild a widget when an observable (.obs) variable changes.
+that is it doesnt need setState to reload the widget
+when ever we attach .obs and when we change the value it will rebuild the total widget
+
+and then skeletonizer what ever inside the skeletionzied it gives them a shimmer loading
+                      for that we need to make enabled true
+
+cachedNetworkImage means when ever an image is coming from internet or server then it is best to save image in
+cache which will load the image even when there is no net and even if there is prblm we cover it with
+
+
+
+explaining start code
+
+
+class MainView extends StatefulWidget{
+  static const String routeName='/mainview';
+  const MainView({super.key});
+  @override
+State<MainView>createState()=> _MainViewState();
+}
+
+in above we are making MainView as Widget by extending StatefulWidget
+and we are creating a Constructor which we pass the key to the parent class s. This key helps Flutter identify this widget in the widget tree
+and preserve its state during rebuilds.”
+“MainView has no mutable (non-final) fields and only acts as an immutable configuration widget. Therefore,
+we can mark its constructor as const so Flutter can reuse the widget instance and optimize rebuilds.”
+
+now we have create a state for that widget where can update or build the ui
+
+so for createState() it is function which return type is state which is generic class and the generic type is MainView
+but we are returning MainViewState object so how it returns mainview type means
+
+as MainViewState class extends Mainview
+

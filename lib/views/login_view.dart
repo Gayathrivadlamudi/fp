@@ -1,21 +1,24 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'package:np/utils/SessionManager.dart';
 import '../utils/Validator.dart';
+import '../utils/constants.dart';
 import '../widgets/Seprator_dash.dart';
 import '../controllers/authentication.dart';
-class login_view extends StatefulWidget{
 
-  login_view({super.key});
+class login_view extends StatefulWidget{
+  static const String routeName="/loginView";
+  const login_view({super.key});
   @override
   State<login_view> createState()=>_login_viewState();
 
 }
 class _login_viewState extends State<login_view>{
   final _formKey=GlobalKey<FormState>();
-  TextEditingController userctrl=TextEditingController();
-  TextEditingController passctrl=TextEditingController();
-  bool passwordHidden=true;
+  TextEditingController userctrl=TextEditingController(text: SessionManager.getString(Constants.pref_remembermeuserId));
+  TextEditingController passctrl=TextEditingController(text: SessionManager.getString(Constants.pref_remembermePassword));
+  bool passwordHidden=true,ischeck=true;
   final Authentication authController = Get.put(Authentication());
 
   @override
@@ -49,7 +52,7 @@ class _login_viewState extends State<login_view>{
                     children: [
                       SizedBox(height: 68,),
                           Image.asset(
-                            'assets/logo1.png',
+                            Constants.ImagePath+'logo1.png',
                             width: 150,
                             fit: BoxFit.contain, // keeps full image
                           ),
@@ -84,7 +87,7 @@ class _login_viewState extends State<login_view>{
                                 hintText: "Username / Email",
                                 // fillColor: Colors.lightBlueAccent.withAlpha(80),
                                 fillColor: Color(0XFFFFFFFF),
-                                prefixIcon:Image.asset('assets/profile.png',
+                                prefixIcon:Image.asset(Constants.ImagePath+'profile.png',
                                   color: Colors.black,
                                   width: 20,height: 20,),
                                 enabledBorder:OutlineInputBorder(
@@ -112,7 +115,7 @@ class _login_viewState extends State<login_view>{
                                 hintText: "Password",
 
                                 fillColor: Color(0XFFFFFFFF),
-                                prefixIcon:Image.asset('assets/key.png',
+                                prefixIcon: Image.asset(Constants.ImagePath+'key.png',
                                   color: Colors.black,
                                   width: 20,height: 20,),
                                 suffixIcon: IconButton(
@@ -143,6 +146,25 @@ class _login_viewState extends State<login_view>{
 
                           ) ,
                         ),
+                        Padding(padding: EdgeInsets.only(left: 20),
+                        child: Row(
+                          children: [
+                              Checkbox(
+                                    shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(5)),
+                                  focusColor: Colors.white,
+                                  activeColor: Colors.black,
+                                  value:ischeck , onChanged: (val){
+                                    ischeck=val!;
+                                    setState(() {
+
+                                    });
+                              }),
+                            SizedBox(width:7,),
+                            Text("Remember Me",style: TextStyle(fontFamily: "Bric",fontSize: 14),),
+
+                          ],
+                        ),
+                        ),
                         Padding(padding: EdgeInsets.all(20),
                         child:SizedBox(
                           height:50,
@@ -152,11 +174,21 @@ class _login_viewState extends State<login_view>{
                                 shape:RoundedRectangleBorder(
                                     borderRadius:BorderRadius.circular(23),
                                 ),
-                                backgroundColor: Color(0XFFE32228)
+                                backgroundColor:  Color(0XFFb44b50 ),
 
                               ),
                               onPressed:(){
                             print("login pressed");
+                            if(ischeck){
+                              SessionManager.setString(Constants.pref_rememberme, "1");
+                              SessionManager.setString(Constants.pref_remembermeuserId, userctrl.text);
+                              SessionManager.setString(Constants.pref_remembermePassword, passctrl.text);
+                            }
+                            else{
+                              SessionManager.setString(Constants.pref_rememberme,'');
+                              SessionManager.setString(Constants.pref_remembermeuserId, '');
+                              SessionManager.setString(Constants.pref_remembermePassword, '');
+                            }
                             authController.onLogin(userctrl.text,passctrl.text,context);
                           }, child:
                               Row(children: [
@@ -197,20 +229,20 @@ class _login_viewState extends State<login_view>{
                             Expanded(child: Container(
                               alignment: Alignment.centerRight,
                               child: IconButton(onPressed: (){}, icon:
-                                  Image.asset('assets/google.png',
+                                  Image.asset(Constants.ImagePath+'google.png',
                                     width: 50,height: 50,)
                               ),
                             )),
                             Expanded(child: Container(
                               alignment: Alignment.center,
                               child: IconButton(onPressed: (){}, icon:
-                              Image.asset('assets/apple.png', width: 50,height: 50,)
+                              Image.asset(Constants.ImagePath+'apple.png', width: 50,height: 50,)
                               ),
                             )),
                             Expanded(child: Container(
                               alignment: Alignment.centerLeft,
                               child: IconButton(onPressed: (){}, icon:
-                              Image.asset('assets/microsoft.png', width: 50,height: 50,)
+                              Image.asset(Constants.ImagePath+'microsoft.png', width: 50,height: 50,)
                               ),
                             ))
                           ],

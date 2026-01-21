@@ -1,0 +1,27 @@
+SDK means software development kit
+it is like toolbox by this we can build our apps
+in this kit we have
+1)Build tools
+this take our code and convert it into real installable app file(apk,aab)
+for this it does compilation and convert resources like xml files and images,icons to optimized format
+2)Emulator → demo phone and there are so many other but those are not that imp
+
+Native code
+we can design ui in flutter but to access mobile features like Camera, Bluetooth, Fingerprint, Battery level
+and we native code when flutter doesnt have the plugin we want then we use it
+
+State Management
+means how we store data,update and send this data to the ui in a proper way
+with state managements we no need of setstate every where
+we no need to get data every time and we can easily update the ui
+this can be possible using GetX and bloc,provider
+Example
+suppose we have two screens and we need to display the data which comes from api
+so without state management
+we need to call the api in both screens and we need to call set state()
+but with state management
+we create a controller and in that we call api
+and in the remaining screens we call final profilectrl=Get.put(profilecontroleer()) and we use obs to trace the data
+
+
+
