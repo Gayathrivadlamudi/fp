@@ -1,8 +1,11 @@
+import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:np/utils/SessionManager.dart';
 import 'package:np/utils/constants.dart';
+import 'package:np/utils/signInAuth.dart';
 import 'package:np/views/main_view.dart';
+import 'package:np/views/signUp.dart';
 import '../utils/init_routes.dart';
 import '../views/login_view.dart';
 void main() async{
@@ -14,6 +17,7 @@ void main() async{
 void intilizingAllData()async{
 //this all information is in info.txt
 WidgetsFlutterBinding.ensureInitialized();
+await Firebase.initializeApp();//it connects our app to firebase like providing all the services like authentication firestore
 }
 class MyAPP extends StatelessWidget{
   const MyAPP({super.key});
@@ -39,10 +43,10 @@ class _LoginPageState extends State<LoginPage> {
     super.initState();
     Future.delayed(const Duration(seconds: 3)).then((value){
       if(SessionManager.getInt(Constants.pref_loginStatus)==1){
-        Get.offAllNamed(MainView.routeName);
+        Get.offAllNamed(signIn_view.routeName);
       }
       else{
-        Get.toNamed(login_view.routeName);
+        Get.toNamed(signIn_view.routeName);
       }
     });
 

@@ -1,0 +1,39 @@
+{
+  "project_info": {
+    "project_number": "497841407833",
+    "project_id": "facerecox",
+    "storage_bucket": "facerecox.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:497841407833:android:8f7b969a92d47cdebe2e48",
+        "android_client_info": {
+          "package_name": "com.example.MyApp.np"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "497841407833-dstd4nangif7v21st93klvb8lo96q97i.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBPKDzgsXffWlCnwyzSsaP8dGy4-hcpPeo"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "497841407833-dstd4nangif7v21st93klvb8lo96q97i.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

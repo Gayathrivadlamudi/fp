@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:np/utils/SessionManager.dart';
+import 'package:np/views/signUp.dart';
 import '../utils/Validator.dart';
 import '../utils/constants.dart';
 import '../widgets/Seprator_dash.dart';
@@ -165,7 +166,7 @@ class _login_viewState extends State<login_view>{
                           ],
                         ),
                         ),
-                        Padding(padding: EdgeInsets.all(20),
+                        Padding(padding: EdgeInsets.only(top: 20,bottom: 7,left: 20,right: 20),
                         child:SizedBox(
                           height:50,
                           width: Get.width,
@@ -207,6 +208,17 @@ class _login_viewState extends State<login_view>{
                               ],)
 
                        ),
+                        )),
+                        Padding(padding: EdgeInsets.only(top: 1,left: 28),
+                        child: Row(
+                          children: [
+                            Text("Dont have an account?",style: TextStyle(color: Colors.black,fontSize: 14),),
+                            Expanded(child: Align(alignment: Alignment.centerLeft,
+                            child: TextButton(onPressed: (){
+                              Get.offAllNamed(signIn_view.routeName);
+                            }, child: Text("Sign Up",style: TextStyle(color: Colors.blue,fontSize: 14),)),
+                            ))
+                          ],
                         )),
                         Padding(padding: EdgeInsets.only(top: 20),
                           child: Row(
