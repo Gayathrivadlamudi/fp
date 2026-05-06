@@ -1,0 +1,173 @@
+onlogin:
+in authcontroller we call onlogin method which again call
+
+Flutter automatically knows whether your app is running in debug mode or release mode.
+'https://${kDebugMode ? 'dev' : ''}parentapi.myclassboard.com/';
+
+so when developers are running our app communicates with dev server
+or else it talks to production server
+
+in onLogin we send paramerter like user details and mobile details and endpoint to NetWorkCall
+Flutter triggers the Gradle Wrapper, which downloads Gradle.
+GRADLE
+
+It is a build tool
+gradle does all the repetitive work  to make the app run
+Think of building an app
+But before that, many things must happen:
+like
+downloading libraries:implementation("com.google.firebase:firebase-auth")Gradle:
+                                                                         Connects to internet
+                                                                         Downloads Firebase Auth
+                                                                         Saves it locally
+                                                                         Without Gradle → you’d download everything manually 😵
+prepare resources:things like images,xml layouts it merges them all
+compile code
+Process Firebase
+Link files
+Generate APK it also creates apk,aab,it also cleans the app like deleting old build ,fixes weird errors
+assembleDebug it is a gradle task
+gradle plugins are used to assign tasks
+Without plugins:
+Gradle knows nothing about Android
+Nothing about Firebase
+Nothing about Kotlin
+Android plugin id("com.android.application")
+Adds tasks like:
+compile code
+merge resources
+create APK
+Firebase plugin id("com.google.gms.google-services")
+Adds task:processDebugGoogleServices
+This task:
+Reads google-services.json
+Creates internal config (values.xml)
+Makes Firebase work
+👉 If this task fails → Firebase crashes
+
+Settings.gradle.kts------>this is used for plugin register and
+it tells gradle where to download the plugins
+What plugin versions are allowed?
+What modules exist in this project?
+Where is the Flutter SDK?
+
+the main app is built in
+andriod/app/build.gradle.kts
+this file tells gradle
+
+
+
+Dio :it is used to make http requests but HttpClient is the real object that makes requests
+first create an dio instance
+but we need an adaptor that is HttpClientAdapotor
+HttpAdapter is a bridge between Dio and HttpClient.
+
+An HTTP client for communicating with an HTTP server.
+Sends HTTP requests to an HTTP server and receives responses.
+Maintains state, including sessioncookies and other cookies, between multiple requests to the same server.
+ For example, you can use the get, getUrl, post, and postUrl methods for GET and POST requests, respectively.
+
+
+Dio dio=Dio();//creating an instance of dio
+but we need httpclient adaptor to make request
+//IOHttpClientAdapter if we want to customize HttpClientAdapotor
+(dio.httpClientAdapter as IOHttpClientAdapter).createHttpClient=(){
+final client=HttpClient();
+ client.idleTimeout = const Duration(seconds: 15);//it closes connection if there are no new requessts afer sending a requests
+      client.connectionTimeout = const Duration(seconds: 10);//if we end reuests but server is down then it closses the connection to server which saves memor
+      client.autoUncompress = true;//if server sends decompressed data then Dart automatically converts it to normal readable JSON.
+      return client;
+}
+
+but in code we are not using client
+but dio uses internally like
+de that moment:
+Dio → checks httpClientAdapter
+httpClientAdapter → sees createHttpClient is set
+Dio → calls your function
+Your function → returns HttpClient
+Dio → uses that client to make the network request
+example
+It is giving the client to Dio internally, when you call:
+dio.get()
+dio.post()
+dio.put()
+dio.delete()
+
+
+getStudentSiblingAccounts it gets all the sibling details which are already there in the siblingsectionview
+getStudentSiblingsToAdd:it has details of siblings of the student
+addStudentSiblingAccount: when we click on add sibling this api will be called
+and when calling this we send the siblinddetails which we want to add
+with that we send extraparam getStudentSiblingAccounts and getStudentSiblingsToAdd
+it will check if the student is in getsudentsiblinf to add if he is then we will add to to
+getstudentsiblinaccounts
+
+
+getStudentDairyCount : this gives all the counts homwork,assignment like that
+getMobileAppMenuList:gives all mneus details
+
+
+
+
+
+
+
+
+feepaymentview
+
+we get all the details from getonlineMethods
+and they decide api by below
+ParentMakePaymentType=5,10 then we change to getStudentFeeData_CombineFeeAccounts else getStudentFeeDueData
+
+and after this if user paid the amount he will navigate to this page by passing arguments realted to transaction details
+and base on that we will show succes or failure cards
+
+when user clicks pay firs it check if they have ESCconfiguration or not
+if they have then they no need pay manually and it will happen only if the user registers in bank
+that bank can automatically debit money
+
+then if there isno ESC configuration then we got willget list of containers
+when we select checkbox-> then this will be added to itemsToAdd
+we call add feeinstallmentwiseAmount-> where we get selected installments into strucutred
+json entries so that backend process them correclty
+Instead of sending one total like:
+{ "total": 5000 }
+You are sending detailed breakdown like:
+[
+  { "type": "GST", "amount": 500 },
+  { "type": "Tuition", "amount": 4500 }
+]
+
+on clicking makepayment
+first we get terms and conditions we get it based on branch id (calculatingduration) int this we call getTermsandConditionsDialogbox
+if we click agree we call getPaymentGateWays api by passing org id,branc id,feeAct id
+
+if there is single paymentgateway then it just opens if not it opens a bottom sheet
+if user already intiated the payment then again clicks the button then in backend it creates
+two payment request and if user by mistake completes this two requests then it may
+be a problem
+so we call getPayOnlineValidateTime from backend we get a bit
+if bit is -1 then we show transaction alert which says you have alreasy intiate the payment pleas check and if mone not debited then procced
+
+payOnline_AllFee from this we get the raspory page
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
