@@ -53,7 +53,51 @@ Where is the Flutter SDK?
 
 the main app is built in
 andriod/app/build.gradle.kts
-this file tells gradle
+file that tells Gradle how to build the Android app. It specifies things like the application ID,
+ SDK versions, dependencies, and which signing configuration (debug or release keystore) to use.
+
+> **"Gradle is the build automation tool used in Android projects.
+Whenever I run `flutter run` or create an APK, Flutter invokes Gradle to build the Android application.
+ Gradle automates the entire build process instead of me doing each step manually."**
+
+Then continue:
+
+> **"First, Gradle reads `settings.gradle.kts`. This file tells Gradle which plugins to load, w
+here to download them from, and what modules are part of the project."**
+
+> **"Next, Gradle reads `android/app/build.gradle.kts`.
+This file contains the application's build configuration, such as the application ID,
+SDK versions, dependencies, build types, and signing configuration."**
+
+Then explain what Gradle does:
+
+> **"After reading these configuration files, Gradle downloads any required dependencies if
+they are not already available, processes Android resources, compiles the Kotlin/Java code,
+ executes plugin-specific tasks, signs the application using the configured keystore, and finally
+ generates the APK or AAB."**
+
+If the interviewer asks about plugins, answer like this:
+
+> **"Gradle itself is a generic build tool. Plugins extend its functionality.
+For example, the Android plugin adds Android-specific build tasks like compiling code
+and generating APKs. The Google Services plugin reads `google-services.json` and generates the
+ configuration required for Firebase."**
+
+If they ask **"What is the difference between `settings.gradle.kts` andbuild.gradle.kts`?"**, answer:
+
+> **"`settings.gradle.kts` is used for project-level configuration.
+It manages plugin repositories, plugin versions, and project modules.
+`android/app/build.gradle.kts` is module-level configuration.
+It defines how the Android app should be built, including dependencies, SDK versions, application ID,
+build types, and signing configuration."**
+
+
+> **"Gradle is Android's build automation tool. When I run `flutter run`, Flutter invokes Gradle.
+Gradle first reads `settings.gradle.kts` to load the required plugins and project configuration.
+ Then it reads `android/app/build.gradle.kts`, which defines how the app should be built, including
+ dependencies, SDK versions, application ID, and signing configuration. Gradle then downloads
+ dependencies, processes resources, compiles the code, runs plugin-specific tasks such as Firebase
+ configuration, signs the app with the configured keystore,and finally generates the APK or AAB."**
 
 
 
@@ -151,6 +195,305 @@ so we call getPayOnlineValidateTime from backend we get a bit
 if bit is -1 then we show transaction alert which says you have alreasy intiate the payment pleas check and if mone not debited then procced
 
 payOnline_AllFee from this we get the raspory page
+
+
+
+whatsapp
+
+core requirements:
+
+users can send and receive messages 1:1
+group chats with 100 participants
+messages delivered while users are offline queued for 30 days
+Media attachments (images, videos, audio clips)
+Message status tracking (sent, delivered, read)
+Online/offline status with “last seen”
+
+Non-functional requirements:
+
+chatting requires low latency means there should be no delay in sending messages
+Guaranteed message delivery
+the system should handle large number of users with high throughput means
+the system can serve a massive number of users and process a very large number of requests/messages every second efficiently.
+dont store messages on server for longer period
+the system should work even if some servers or services failed to work like
+The system detects the failure and:
+Redirects users to other servers.
+Uses backup servers.
+Retries failed operations.
+
+
+
+Storage caluclation
+each message have metadata (1KB) like content,sender/reciever id,timestamps,statusflags
+Daily storage: 1KB × 10B messages = 10 TB/day
+Annual storage: 3.6 PB/year
+so it is difficult to store that much of data so  messages get delivered and cleared from the server within seconds
+We’re not storing everything forever. Users download messages to their devices, and we clean them up on the server.
+like we store them using hive or like that
+
+
+whatsapp architecture:
+
+1)message send->2)Load balancer will decide which chat server should handle this users connection
+Then the cache stores:->Rahul → Server 2
+3)chat servers:These are the core servers.
+they recieve messages
+verify users
+route messages
+maintain active connections
+
+4)and if users are connected like this connection intially done by load balancer
+You    → Chat Server 1
+Rahul  → Chat Server 2
+Priya  → Chat Server 3
+
+the users cache stores the information like
+User ID    Connected Server
+--------------------------
+You        Server 1
+Rahul      Server 2
+Priya      Server 3
+
+so when you connected to server1 and sends rahul a message then
+server 1 need to know to which server rahul is connected
+ so its checks  cache
+Rahul → Server 2 so it sends message to server 2
+
+5)Message queue
+suppose we 100000 users send messages at the same time to chat server
+but now database gets
+Save Message 1
+Save Message 2
+Save Message 3
+...
+Save Message 100000 Database may become slow.
+then database becomes slow
+so we use kafka here
+so instead of direclty talking to database we use kafka queue
+Kafka is a distributed system that temporarily stores streams of messages and
+allows multiple services to read and process them asynchronously.
+these stores messages in queue
+Message #1
+Sender: You
+Receiver: Rahul
+Text: Hi Rahul
+Chat Server immediately replies sent
+A separate services keeps reading from Queue.
+Kafka
+  ├─► Storage Service 1
+  ├─► Storage Service 2
+  ├─► Storage Service 3
+  └─► Analytics Service
+  It picks: Message #1
+  and saves it
+  INSERT INTO messages (...)
+
+The Message Storage Service can:
+
+The message coming from Kafka may look like:
+{
+  "senderId": 101,
+  "receiverId": 202,
+  "text": "Hi Rahul"
+}
+Generate a unique Message ID
+Add timestamp
+Validate data
+Determine which database/table to use
+Save the record in the database
+
+blob storage: it stores large files like videos,images which helps db faster
+
+CDN(content delivery network):
+Large files like videos are stored in Blob Storage, which acts as the primary storage.
+If every user worldwide downloaded files directly from that storage, it would cause high
+latency and put heavy load on the storage servers.
+
+To solve this, we use a CDN (Content Delivery Network). The CDN keeps cached copies of
+ files in multiple geographic locations. When a user requests a video, the request is
+ served from the nearest CDN server instead of the original storage.
+
+For example, if a video is stored in India and a user in the USA wants to watch it, without a CDN the data would travel from India to the USA. With a CDN, the user downloads the video from a nearby CDN server in the USA, which reduces latency,
+improves download speed, and reduces load on the origin storage."
+
+CDN gives exact file to the user how?
+Suppose User A sends a video.
+Database stores:Message ID: 123
+                Video URL: /videos/video123.mp4
+ When User B opens the chat:
+ App fetches messages from the database.
+Database returns:Message: "Check this video"
+                 Video URL: /videos/video123.mp4
+User clicks the video.The app sends:GET /videos/video123.mp4 to the CDN.
+What does CDN do? CDN looks for:   /videos/video123.mp4 in its cache.
+It finds the exact file name and returns it.
+If file is not in CDN
+GET /videos/video123.mp4
+        ↓
+CDN
+        ↓
+Not Found
+        ↓
+Blob Storage
+        ↓
+Fetch video123.mp4
+        ↓
+Return to user
+        ↓
+Cache it
+
+
+Notification service:
+What happens when the app is closed? User A sends:hello
+Server stores the message in the database:Messages Table
+                                          --------------
+                                          Hello
+Then server sends a notification through FCM:
+Title: New Message
+Body: John sent you a message
+User taps the notification
+Notification Click
+      ↓
+Open App
+      ↓
+Call API
+      ↓
+Fetch messages from Database
+      ↓
+Display chat
+"FCM is primarily used for push notifications. The actual chat messages are stored in the
+ backend database. When the user opens the app or chat screen, the app fetches the latest
+ messages from the server/database and displays them.
+Firebase only alerts the user that new data is available."
+
+how the server know whether app is oende or closed
+When you open WhatsApp:
+Mobile App
+     ↓
+Connect to Chat Server
+     ↓
+WebSocket Connected
+Server stores:
+
+User ID: 1001
+Status: Online
+Connection: Active
+
+Usually this is stored in a cache like Redis.
+
+When a Message Arrives
+Suppose User A sends a message.
+Server checks:
+Is User B connected?
+If Yes
+User B Online
+     ↓
+Send via WebSocket
+No FCM needed.
+If No
+User B Offline
+     ↓
+Store Message
+     ↓
+Send FCM Notification
+
+
+What about Internet Loss:
+If your internet suddenly disconnects:
+Phone
+   X
+Internet
+The server stops receiving heartbeats/pings.
+After a few seconds:
+No heartbeat
+      ↓
+Mark User Offline
+
+
+The Presence Service is usually a separate service that tracks a user's current status.
+"The Presence Service maintains real-time user status such as online/offline state,
+last seen timestamp, typing indicators, and recording status. Clients send presence
+updates to this service, which then broadcasts relevant status changes to other interested
+users. Separating presence from messaging improves scalability because status updates are
+much more frequent than actual messages."
+
+why chat apps need websockets
+pooling:
+here client needs to request any new messages for every few seconds
+so here we repeatedly send requests which make resources burn
+
+
+
+ci/cd(continous integration / continous delivery or(continous deployment)
+
+"Unit testing is used to test a single function or component in isolation. It verifies that one
+piece of code works correctly, usually by mocking external dependencies like databases or APIs.
+Integration testing, on the other hand, tests how multiple components work together—for example,
+checking whether an Express API can communicate correctly with MongoDB and return the expected response."
+
+CI means when ever developer changes code we need to  test the application wheather everything works fine
+not if not we send back to developer team to again rewrite the code ; if all tests got passed then
+we build the appliction
+so this is all done manually
+but if the devleoper push the code to git and then it performs all testing and building automatically
+then it is called continous integration
+(automatically building and testing code whenever a change triggers the CI pipeline.
+The most common trigger is a push or pull request to a Git repository,)
+Common triggers
+===Developer pushes code
+       ↓
+Pipeline starts
+
+====Developer creates PR
+       ↓
+Run tests before merging
+
+===PR merged
+        ↓
+   Build and deploy
+
+continuous deployment
+After the code passes all automated tests, it is automatically deployed to production without any
+human intervention.
+
+Continuous Delivery
+
+"Continuous Delivery means that after the code is built and all automated tests pass, the application is ready to be deployed.
+ However, the final deployment to production requires manual approval."
+
+ we use YAML file to Write configuration (instructions about what should happen).
+ In CI/CD tools like GitHub Actions, YAML is used to describe when a pipeline should run and what steps, such as installing dependencies,
+  running tests, and building the application, should be executed.
+
+"The developer writes the code and commits it to Git, then pushes it to a shared repository such as GitHub. This triggers the CI/CD pipeline.
+
+In the build stage, the application is compiled or bundled. For example, if the project uses TypeScript,
+ it is transpiled into JavaScript because browsers and Node.js execute JavaScript,not TypeScript directly.
+A transpiler converts one high-level language into another high-level language.It is a software tool
+
+Next comes the testing stage, where automated unit tests and integration tests are run to verify
+ that the application is working correctly and that the new changes haven't broken existing functionality.
+
+After that is the release stage. Depending on the organization's release strategy, the new version may
+ be released to a small group of users first (known as a canary release) or to a percentage of users
+  before making it available to everyone. This helps identify any issues with minimal impact.
+
+Finally, the deployment stage deploys the application to different environments. Typically, it is
+deployed to a development environment, then a staging environment for final validation, and finally to
+the production environment where end users can access it."
+
+
+different oraganizations use different CI/CD tools
+===github actions
+===jenkins
+===circle CI
+===Gitlab CI CD
+
+
+
+
+
 
 
 

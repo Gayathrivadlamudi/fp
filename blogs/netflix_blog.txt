@@ -1,0 +1,71 @@
+Netflix serves millions of users across the world on different devices such as web browsers,
+mobile phones, smart TVs, and gaming consoles. To handle such massive traffic and continuously
+add new features, Netflix follows a microservices architecture instead of building one large application.
+
+
+In a microservices architecture, the entire application is divided into multiple independent services.
+ Each service is responsible for a specific business capability.
+For example:
+User Service manages user accounts and profiles.
+Recommendation Service generates personalized movie recommendations.
+Movie Catalog Service provides movie and TV show details.
+Search Service handles user search queries.
+Billing Service manages subscriptions and payments.
+Playback Service handles video streaming.
+
+Each service has its own codebase, business logic, APIs, and usually its own database.
+Since they are independent, they can be developed, deployed, and scaled separately.
+
+For the Netflix API to successfully orchestrate multiple microservices, it must satisfy the following requirements.
+1. Flexible Request Protocol
+Different clients (Web, Android, iOS, Smart TV, etc.) require different data.
+For example:
+The web application may display the movie title, cast, reviews, and trailer.
+A Smart TV may only display the movie title and poster.
+A mobile app may request fewer details to reduce network usage.
+The API should be flexible enough to return only the data required by a particular client instead of sending unnecessary information.
+
+2. Map requests to one or more fine-grained APIs
+A single client request may require data from multiple microservices.
+Example:
+GET /home
+The API internally calls:
+User Service
+Recommendation Service
+Continue Watching Service
+Movie Catalog Service
+
+3. Common Resiliency Abstraction
+Microservices can fail.
+Suppose the Recommendation Service is temporarily unavailable.
+Instead of failing the entire request, the Netflix API can:
+Retry the request
+Return cached data
+Skip the recommendations section
+Return the remaining data successfully
+This improves the reliability of the system and prevents failures in one service from affecting the entire application.
+
+Today, the Netflix API provides three main types of APIs:
+
+====Non-member APIs – These handle users who are not yet watching content. Examples include:
+Sign up
+Login
+Billing
+Subscription plans
+Free trial
+====Discovery APIs – These help users find content to watch. Examples include:
+Recommended movies and TV shows
+Search
+Trending content
+Categories
+=======Playback APIs – These are used when the user starts watching a video. Examples include:
+Checking if the user has permission (license) to watch the content
+Selecting the best streaming quality
+Saving watch history
+Remembering where the user stopped watching (bookmark)
+Sending periodic updates (heartbeats) so Netflix knows the user is still watching
+In one sentence:
+Netflix groups all its APIs into three major categories:
+Non-member → Managing accounts and subscriptions.
+Discovery → Helping users find movies and TV shows.
+Playback → Streaming videos and tracking the viewing experience.

@@ -1,0 +1,13 @@
+by using ai computers and machines can perform and solve tasks like humans with out their need
+example are answering customer ques by studyin g all the internal doc
+ai first winter(1969-1979) where expectations didnt reach and fund was decreased by govt
+ what is machine learning it is a type ai where it trains on large data and identifies patterns and predict new relationship with new data and it can classify and predict new data
+Artificial Intelligence (AI)
+│
+├── Machine Learning (ML)
+│      │
+│      └── Deep Learning (DL)
+
+
+Row Level Security (RLS) is a database security feature in PostgreSQL that restricts access to rows based on policies.
+ It determines which users can perform operations like SELECT, INSERT, UPDATE, or DELETE on specific rows. In Supabase, RLS commonly uses auth.uid() to identify the authenticated user and ensure they can only access or modify their own records."
