@@ -425,6 +425,34 @@ so here we repeatedly send requests which make resources burn
 
 
 
+
+
+CASHfREE Integration
+ there are two checkouts
+ === one is web checkout (checkout simple means the screen or place where we do payment)
+ === one is upi intent checkout
+
+ web checkout:like opening a small browser page inside your app.
+ upi intent checkout: Instead of showing a payment page, Cashfree directly opens a UPI app installed on the phone.
+
+ create a cashfree merchant account : and got throught->paymentgateway->click on developers button(and then generate api key)
+
+andriod integration requires three steps
+===create  order
+===open checkout page
+===confirm the payment
+
+create order :in our backend we need to create an unique order,idemptency key
+To integrate the Cashfree Payment Gateway, you must first create an order. Complete this step
+ before you process any payments. Configure an endpoint on your server to handle order creation.
+You can’t call this API from the client-side
+
+
+
+
+
+
+
 ci/cd(continous integration / continous delivery or(continous deployment)
 
 "Unit testing is used to test a single function or component in isolation. It verifies that one
