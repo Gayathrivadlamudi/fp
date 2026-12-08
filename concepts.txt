@@ -1,0 +1,517 @@
+Dio
+by using dio we can communicate with servers like send api request and recieving response from server
+by using dio we write http request
+by using it we can call rest API's
+actually a http request contains
+
+What Dio does internally?
+
+When you write:
+await dio.post(url, data: body);
+Dio:
+
+Creates an HTTP request
+Adds headers, params, body
+Opens internet connection
+Sends request to your server
+Waits for response
+Converts JSON to Dart map
+Returns response to your app
+
+“Dio is a third-party HTTP client for Dart/Flutter used to perform REST API calls. It supports interceptors,
+global configuration, request cancellation, file upload/download, and advanced error handling.”
+
+Every http request contains
+1)URL (where to go)
+https://parentapi.myclassboard.com/api/Mobile_API_/login
+which server to use
+2)which method to use
+Common ones:
+Get-get the data
+post- send +recieve the data
+put - update the data
+delete - remove data
+3)Headers(who are you)
+{
+  "apiKey": "xxxx",
+  "token": "yyyy",
+  "Content-Type": "application/json"
+}
+tells server
+which app,
+which server,
+what format
+
+so if backend developers use graphql to design api then we use this structure to send the api request
+and when sending parameters we send it by encrypting it by using keys
+
+graphql is not a networking library
+it is a query language for apis
+
+for encryption we use advanced Encyption standard
+
+enc.AES(key1,mode:enc.AESMode.cbc)
+
+here mode means in which way we encrypt the data that is longer than 16byte
+here we use cbc cipher block chaining
+AES can only encrypt the data of 16bytes at a time
+CBC helps AES how to encrypt the data of different blocks
+suppose we have a message
+"My password is very secret and important"
+this is more than 16 bytes
+so AES
+breaks the data into pieces like blocks
+CBC tells the AES how to encrypt each block
+
+Imagine your message is cut into small boxes:
+
+Block 1 | Block 2 | Block 3 | Block 4
+🔹 Step 1: First block + IV
+
+CBC takes the first block
+Mixes (XORs) it with a random IV
+Then encrypts it with AES
+➡️ This becomes Cipher Block 1
+in CBC mode each block is chained to the previous encrypted block, so blocks are connected and depend on each other.”
+
+
+ httpResponse = await dio.post(Constants.graphQL_domainURL,data: {"query":query,
+          "variables": {}}); so this is how we send request
+
+JSONEncode means converting dart object to http understandble string
+
+
+
+PopScope(
+canPop:false,
+onPopInvokedWithResult:(didPop,result)async{
+if(!didPop){
+await onBrackPress();
+}
+}
+)
+PopScope is a widget it used to control what happens when a user press backwords
+canPop means it doesnt allow simple back press(back option is blocked here)
+didPop :true means already screen is popped if not we will call a custome back button
+i.e Get.back()
+
+formKey=GlobalKey<FormState>()
+if (formKey.currentSate!.validate()) when validate() is called it will call every validator() and checks if there is a mistake
+
+CachedNetworkImage without this every time image will be downloaded it makes the UI slower
+with this image is downloaded once and stored in local stoage
+Syntax:
+imageURL:need to provide the image url SessionManager.get(Constants.pref_SchoolLogoUrl)
+placeholder:(context,url)=>Center(child:CircularProgressIndicator())
+//we need placeholder it is used when image is taking time to load
+errorWidget:(context,url,error)=>
+Align(
+alignment:Alignment.center,
+child:Image.asset(
+
+)
+)
+
+Divider(
+thikness:
+)
+
+when we keep scrolloable for a container and given colum as the child
+here column needs infinite height but we have limited height so we use scrooable but we need to wrap it in expanded
+
+TextFormField we will have
+controller:
+obscureText:true means the text will not be visible
+validator:(val!)=>we need to write a funtion
+this validator is called when we use this formkey.currentState!.validate()
+and val is passed by flutter itself the value is current textform field value
+
+
+ListTile
+(
+  leading: Icon(Icons.person),
+title:,
+subtitle:
+  trailing: Icon(Icons.arrow_forward),
+)
+
+for otp we use pininputtextfield this is used to generate boxes like
+
+UI
+rendorflex error
+ so when ever we do like this
+ Scaffold → 720
+   ListView (vertical)
+     Column → height = infinite
+       Text
+       SizedBox(14)
+       SizedBox(height: 200)
+         Horizontal ListView
+           height = 200 it is correct
+        caffold gives its height to listview abd column get infinete height it will scroll
+   A vertical ListView has this behavior:
+   It uses its 720 height for viewport.
+   But for its children, it says:
+   "You can be any height. I will scroll."
+
+   but if we wrap listview in colum it gives error like
+
+like
+Scaffold → height = 720
+Column receives:Column → height = 720 cColumn DOES NOT become infinite here.    It is bounded by 720.
+Column layout rule:
+Ask non-flex children their height
+Subtract from 720
+Give remaining to Expanded children
+now it has children
+Column
+  → ListView
+  → Text
+Neither is Expanded.Now vertical ListView replies:
+                    "I scroll vertically, so my height is infinite."
+                    So we get:Scaffold → 720
+                                Column → 720
+                                  ListView → infinite ❌ so need to wrap listview in expnaded
+Expanded only works in column,row or flex not in single child scrol view and listviw
+
+
+
+registering app in play console
+first need to create an app in play console then
+
+cloud console-mobile apps(at top)->new project->continue-> then go  for libraries and enable apis and services in that  maps,places api,google drive api, firebase cloud messaging
+need to create new project in firebase
+after that we need to copy sigining details google play console an paste it in firebase settings
+after in service accounts -> we need to generate new key parie for nde.js and copy sender id from cloud messaged and paste this thisn
+reports->mobile app release reports->ios/andriod->slecet scool=->paste the in fcm private json
+in authentication need to enable google provider
+
+
+
+
+hive:
+Hive is local database for flutter
+ await Hive.initFlutter();//it will intilize the hive
+hive stores data as key: value
+hive is fast bcz
+it stores data in binary format
+await Hive.openBox("mybox") if box doesnt exit it creates new one or else it opens existing ones
+we use notofocationBox.get("tablename"list),notificationBox.put('NotificationsTable', existing))
+
+When it is new user in that device, SharedPreferences will be null right? yes
+so we delete firebase token because this device user is logout as firebases token are sent based on device id
+FCM Token is:
+Unique per app installation
+On a specific device
+For a specific Firebase project
+
+
+
+
+LIST
+
+List<int>filled(5,0) it fills the element values to 0
+list[0] we can access the element
+list.setAll(1,[1,2,3]) // at index 1 we add elements 1,2,3
+.add(0)
+//we always use growable list
+growablelist=<String>['a','ab']
+indexOf
+lastIndexOf
+ remove, removeAt, removeLast,
+ numbers.removeWhere((e)=>e.lenght==3);
+ list.sort((a,b)=>a.compareTo(b))
+
+
+.map is funtion that works on list ,it iterates through each element and convertes to new elements
+When do we use arrow functions?
+When the function has only ONE expression
+String greet(String name) => "Hello $name";
+Not allowed:
+ Multiple lines → can't use arrow
+void printData() => {
+  print("Hi"),
+  print("Bye")
+};
+. When you just return something
+double getPercentage(int present, int total) => (present / total) * 100;
+map() does NOT return a List It returns:  Iterable like Iterable<int>
+
+
+
+
+
+server->it is poweful computer that runs applications and handles users requests
+ a server contains cpu,ram.storage,os
+
+ to handle trafic we have Vertical scaling and
+ Vertical scaling is also called scale up
+ in scaleup to handle traffic with single server we incresase its power by upgrading the server
+ "The server running your app has
+ 4 GB RAM
+ 2 CPU cores
+ 100 GB storage
+ if traffic increses we upgrade it to
+ 32 GB RAM
+ 16 CPU cores
+ 1 TB SSD but there is hard cap
+ 1)we cannot infinitely increase cpu,ram,storage as cost increases insanly,motherboard supports limited RAM
+CPUs have limits
+2)lack of redundency that means if this one server gets down then there is not other backup for users
+
+horizantel scaling(scale out)
+here we add more same servers instead of increasing power of single server it is best suitable for
+large applications
+
+but how do we know which server to use
+client sends a request so which server should give respone
+here comes the load balancer to distrubute traffic to multiple servers
+client requet->load balancer(checks the server which have least load) ->it sends to that server
+load balancer will also handlees fault tolernce that is one server gets downs
+it will not send requests to that server
+so main use of load balancer is we can distribute the traffic evenly
+
+7 starategies and algorthims used in load balancer
+Load balancer means: it is a software (NGINX)traffic distribution system
+
+1)Round Robin
+
+Requests go one by one sequentially. and it is used when all the servers have same capability like cpu,ram,storage
+
+Example:
+Req1 → Server1
+Req2 → Server2
+Req3 → Server3
+Req4 → Server1
+
+Used when:
+all servers have similar power
+Simple and common.
+
+2)least connections
+Active connections(communication sessions between client and server.)
+example:when we open whatsapp web our device maintains open connection with server(web socket)
+server1) has 100 active WebSocket connections Meaning:100 users currently chatting/live connected
+Server2 20 active connections
+If a new user comes:Least Connections algorithm sends them to: server 2
+
+not only connections but it also checks resposiveness(i.e)Which server is responding fastest?
+so even if it have medium connection based on resposiveness the load balacer will send request
+
+
+3)IP hash
+based on users ip address we will send that request to that particular server
+load balancer will chooses server based on users ip address
+hash(user_ip) % total_servers
+Example: 192.168.1.10 → hash → Server2
+That user will keep going to Server2.
+
+4)weighted algorithms:these is improved version of normal algorithms
+because in real system all servers dont have equal powers
+Some servers may have:
+more CPU
+more RAM
+better hardware
+Weighted algorithms handle this. weights indicate the performace of server
+
+Weighted Round Robin
+
+| Server  | Weight |
+| ------- | ------ |
+| Server1 | 5      |
+| Server2 | 3      |
+| Server3 | 1      |
+Now requests distribute like:
+S1 S1 S1 S1 S1
+S2 S2 S2
+S3
+
+Weighted Least Connections
+It combines:
+server capacity + active connections
+
+5)Geographical algorithm
+ requested are routed nearest server based on users location
+ User sends request->Geo Load Balancer checks location->sends request to nearest region
+ Closer server means:
+ faster response
+ lower network travel time
+ better user experience
+ Example
+ Suppose Indian user hits US server.
+ Request travel becomes huge:
+ India → undersea cables → USA
+ Maybe:
+ 300 ms latency
+ But Mumbai server may give:
+ 20 ms latency
+ Huge difference.
+
+load balance health checks:
+they continously monitor the servers by sending healthcheck requests by this it knows that the server is down
+examples of load balancer:
+Hardware Load Balancers:Physical devices used in huge enterprises/data centers.
+F5 BIG-IP
+Citrix ADC
+Software Load Balancers:These are applications/software.Most common in modern cloud systems.
+when we dont want manage everything companies use cloud load balancers
+Because cloud providers already handle:
+setup
+scaling
+maintenance
+failover
+security
+monitoring
+example aws elastic LB,azure LB,google LB
+
+single point of failure :
+SPOF it means it one component gets failed then whole system will stop working that component is a Single Point of Failure.
+Real-world SPOF examples:
+| Component                  | If fails         |
+| -------------------------- | ---------------- |
+| Single database            | Entire app stops |
+| Single server              | Website down     |
+| Single load balancer       | Traffic blocked  |
+| Single cache               | Slow system      |
+| Single internet connection | Network outage   |
+so solutions for single point of failure : are;
+
+1)redundency that means Keep backups/replicas. so if one server goes down or one
+load balancer goes down we can user another
+2)health checks :for servers load balancers will check in the same way we can do for load balancers also
+3)self healing systems:if a load balancer gets crash then we replace it with another but same instance
+
+
+api design:
+top-down approach means here first they will define all the endpoints and what the respone will be how the rewuest should be sent
+bottom up approach means if we have existing data model based on that they need to design the api
+
+
+basic authentication: in this we just encode the username and password but if we dont pass this in https anyone can access it
+so there is digest authenticaiton but it is less common now
+Digest Authentication improves security.Instead of sending actual password:client sends a hashed/calculated value.
+session Based authentication:
+In session-based authentication,
+user sends credentials (email/password) to server.
+Server verifies them.
+If valid, server creates a session and generates a session ID.
+Server stores session data on server side
+(memory/Redis/database).
+Then server sends the session ID back to browser
+using Set-Cookie header.
+Browser stores the cookie automatically.
+For future requests,
+browser automatically sends the session ID cookie,
+so user does not need to login again every time.
+
+so when will session get expires
+when user clicks on logout
+when server crashes
+Server can specify expiry:
+Set-Cookie: sessionId=abc123;
+Expires=Wed, 01 Jun 2026 10:00:00 GMT
+
+TokenBased authentication:Instead of server storing sessions, server gives a token to client after login.
+Client stores token and sends it with future requests.
+
+bearer token,access token,refresh token, JWT token
+
+Bearer Token:"Whoever carries this token can access resources.".it is a p
+it can be jwt token, or api key,or any other
+2)Access Token:Short-lived token used to access APIs.Used in every API request.
+Why short-lived?
+Security.
+If stolen:
+attacker gets limited access time.
+3)Refresh Token:Long lived but it also gets expired it is used to generate new access token
+Access token expires
+Client sends refresh token
+Server generates new access token
+4)JWT token:JSON Web Token it is just a token format JWT ≠ Authentication Type.
+used in:
+token-based auth
+OAuth
+authorization systems
+it is a specific token format which have 3 parts
+header.payload.signature
+header contains metaData like alogrithm,token type
+payload contains userdata
+signature is used to verify the token
+JWT payload is:encoded not encrypted
+
+OAuth is an authorization framework
+OIDconnect:this is built on top of Oauth
+OIDC handles authentication
+OAuth 2.0 is an authorization framework used to grant limited access to resources.
+OIDC (OpenID Connect) is an authentication layer built on top of OAuth 2.0
+that provides user identity information using ID tokens.
+
+
+single sign on(SSO):
+single sign on means login once and access multiple resources without login again
+Suppose you login to:
+Google
+After that you can open:
+Gmail
+YouTube
+Google Drive
+Google Photos
+without separate login again.
+
+
+//dsa-pattern-tc,sc-projects-cs fundamentals-
+interv-introduction
+
+git checkout main
+git pull origin main
+
+git checkout gayathri
+git reset --hard main
+git push --force origin gayathri
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+//
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:np/utils/SessionManager.dart';
 import 'package:np/utils/constants.dart';
+import 'package:np/utils/login_State.dart';
 import 'package:np/utils/signInAuth.dart';
 import 'package:np/views/main_view.dart';
 import 'package:np/views/signUp.dart';
@@ -42,12 +43,13 @@ class _LoginPageState extends State<LoginPage> {
   void initState(){
     super.initState();
     Future.delayed(const Duration(seconds: 3)).then((value){
-      if(SessionManager.getInt(Constants.pref_loginStatus)==1){
-        Get.offAllNamed(signIn_view.routeName);
-      }
-      else{
-        Get.toNamed(signIn_view.routeName);
-      }
+      Get.offAll(() => AuthGate());
+      // if(SessionManager.getInt(Constants.pref_loginStatus)==1){
+      //   Get.offAllNamed(signIn_view.routeName);
+      // }
+      // else{
+      //   Get.toNamed(signIn_view.routeName);
+      // }
     });
 
   }

@@ -9,6 +9,35 @@ for this it does compilation and convert resources like xml files and images,ico
 Native code
 we can design ui in flutter but to access mobile features like Camera, Bluetooth, Fingerprint, Battery level
 and we native code when flutter doesnt have the plugin we want then we use it
+Native Code & Platform Channels in Flutter
+• Flutter handles the UI directly on screen, but it cannot directly access phone hardware
+or OS features (such as the Camera, Bluetooth, Fingerprint sensor, or Battery level).
+• Normally, we use ready-made Flutter plugins (from pub.dev) to access these features.
+• However, when no plugin exists for a specific feature—or when we need custom native
+ functionality—we write native code (Kotlin/Java for Android, Swift/Objective-C for iOS)
+  and communicate between Flutter and the native side using a Platform Channel
+
+
+
+
+
+
+What is State?
+State is simply any data that your app holds in memory and displays in the UI (such as a
+user's profile info, a login status, or the number of items in a shopping cart).
+Real-World Example (Delivery App Cart):
+Suppose we are building a food delivery app where a user adds items to their cart, and we
+need to show that cart item count across multiple screens (Home Screen, Restaurant Menu Screen,
+ Search Screen, and Checkout Screen):
+• Without State Management (Constructor Passing): We would have to pass the cartCount variable
+ manually through constructors from screen to screen (prop drilling), and call setState(),
+  which forces the entire screen to rebuild every time the count changes—making the code
+  messy and hard to maintain.
+• With State Management (e.g., GetX / Provider / BLoC): We store cartCount in one central
+ controller/store. Any screen can read it directly without constructor passing, and only
+  the tiny cart badge widget rebuilds when the count changes—not the whole screen.
+
+
 
 State Management
 means how we store data,update and send this data to the ui in a proper way
@@ -22,6 +51,63 @@ we need to call the api in both screens and we need to call set state()
 but with state management
 we create a controller and in that we call api
 and in the remaining screens we call final profilectrl=Get.put(profilecontroleer()) and we use obs to trace the data
+
+
+
+
+State management boosts app performance in two ways:
+it prevents UI lag by rebuilding only the tiny widget that changed instead of the whole screen,
+ and it speeds up navigation by caching API data in memory so screens load instantly
+ without re-fetching.
+
+
+
+
+
+
+
+
+varaible:it is a name where it holds a value
+var name = "Gayathri";“By declaring a variable using var, Dart automatically determines its type based
+on the value assigned to it.”
+once Dart determines the type, that type doesn't change.
+var age = 22;
+
+age = 25;      // ✅
+age = "22";    // ❌
+
+var     → type is determined once
+dynamic → type can change at runtime
+
+var x = "Hello";
+x = 10;        // ❌
+
+dynamic y = "Hello";
+y = 10;        // ✅
+
+
+final:once we assign a value to varable we cannot reassign to it
+final name = "Gayathri";
+name = "Rahul";(Wrong)
+final can get its value at runtime.
+
+const means the value must be known or assigned at compile time.
+const pi = 3.14;
+const time = DateTime.now(); // ❌
+
+late:by decalraing a varaible late we can assign the value later
+This is useful when you know that a variable will definitely receive a value later.
+But if you try to use it before assigning:
+late String name;
+print(name);
+you get a LateInitializationError.
+
+
+
+
+
+
+
 
 
 

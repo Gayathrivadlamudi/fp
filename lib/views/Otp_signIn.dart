@@ -2,11 +2,10 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:get/get.dart';
 import 'package:pin_input_text_field/pin_input_text_field.dart';
-import 'package:supabase_flutter/supabase_flutter.dart';
-import 'package:xeroxify/utils/Validator.dart';
-import 'package:xeroxify/widgets/LinkText.dart';
+import '../utils/Validator.dart';
 import '../utils/logger.dart';
 import '../utils/constants.dart';
+import '../widgets/LinkText.dart';
 import 'homeScreen.dart';
 class OtpSignin extends StatefulWidget{
   static const String routeName="/otpsignin";

@@ -1,0 +1,22 @@
+
+Phone verification on Android needs SHA-1 (or SHA-256).
+SHA-1 acts like a fingerprint of your app.SHA-1 is used for security.
+It helps Firebase and Google verify that the request is coming from a real, trusted app
+— not a fake one.
+Android automatically creates a debug signing key on your computer.
+keytool -list -v -alias android debugkey -keystore "$env:USERPROFILE\.android\debug.keystore" -storepass android -keypass android
+
+
+
+cloud console-mobile apps(at top)->new project->continue-> then go  for libraries and enable apis and services in that  maps,places api,google drive api, firebase cloud messaging
+need to create new project in firebase
+after that we need to copy sigining details google play console an paste it in firebase settings
+after in service accounts -> we need to generate new key parie for nde.js and copy sender id from cloud messaged and paste this thisn
+reports->mobile app release reports->ios/andriod->slecet scool=->paste the in fcm private json
+in authentication need to enable google provider
+
+
+iOS
+create an app
+and category _>education,lifestyle,
+no need to edit license

@@ -1,4 +1,4 @@
-package com.example.MyApp.np
+package com.testing.appname
 
 import io.flutter.embedding.android.FlutterActivity
 

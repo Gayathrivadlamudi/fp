@@ -16,6 +16,9 @@ Playback Service handles video streaming.
 Each service has its own codebase, business logic, APIs, and usually its own database.
 Since they are independent, they can be developed, deployed, and scaled separately.
 
+Netflix API is the front door and acts as an orchestrator
+to make this happen
+to let the API receive a request from a device, coordinate multiple backend microservices, handle failures, and hide the backend complexity from the device.
 For the Netflix API to successfully orchestrate multiple microservices, it must satisfy the following requirements.
 1. Flexible Request Protocol
 Different clients (Web, Android, iOS, Smart TV, etc.) require different data.
@@ -69,3 +72,30 @@ Netflix groups all its APIs into three major categories:
 Non-member → Managing accounts and subscriptions.
 Discovery → Helping users find movies and TV shows.
 Playback → Streaming videos and tracking the viewing experience.
+
+
+When Netflix receives a playback request, it usually talks only to playback-related services, while discovery
+ and non-member requests use their own services.Only a few common services are shared between these areas
+
+
+ if two apis are independent then they can be called parllely which reduces the repsonse time
+
+ full ownership vs. maximum code reuse  this are the tradeoff netflix have
+
+ the original api archtecture have code reuse but it is not full ownership of the api
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

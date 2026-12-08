@@ -190,7 +190,7 @@ class _login_viewState extends State<login_view>{
                               SessionManager.setString(Constants.pref_remembermeuserId, '');
                               SessionManager.setString(Constants.pref_remembermePassword, '');
                             }
-                            authController.onLogin(userctrl.text,passctrl.text,context);
+                            authController.onLogin(userctrl.text,passctrl.text,context) ;
                           }, child:
                               Row(children: [
                                 Expanded(child:
